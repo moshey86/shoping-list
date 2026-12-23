@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each household uses an unguessable code as its list id.
+    // The "lists" collection itself cannot be listed, only paths that include the code.
+    match /lists/{code}/{document=**} {
+      allow read, write: if code.size() >= 16;
+    }
+  }
+}
